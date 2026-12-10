@@ -322,7 +322,8 @@
             "769202": { "Silicon": 0.60, "Iron": 0.240, "Copper": 0.200, "Manganese": 0.00, "Magnesium": 0.85, "Chromium": 0.070 }
         };
 
-        const elements = ["Silicon", "Iron", "Copper", "Manganese", "Magnesium", "Chromium"];
+        const elements = ["Silicon", "Iron", "Copper", "Manganese", "Chromium", "Magnesium"];
+        const symbols = { "Silicon": "Si", "Iron": "Fe", "Copper": "Cu", "Manganese": "Mn", "Chromium": "Cr", "Magnesium": "Mg" };
         
         let currentStep = 1;
         let selectedAlloyGroup = "";
@@ -473,7 +474,7 @@
                     nominalValues[selectedAlloyCode][element] : 0;
                 
                 div.innerHTML = `
-                    <div class="element-label">${element}:</div>
+                    <div class="element-label">${element} (${symbols[element]}):</div>
                     <input type="number" id="furnace_${element}" step="0.001" placeholder="Enter value" 
                            value="${furnaceAnalysis[element] || ''}" onchange="validateFurnaceInput('${element}')">
                     <div class="nominal-value">Nominal: ${nominal.toFixed(3)}</div>
@@ -515,7 +516,7 @@
                 const difference = calculateDifference(element);
                 
                 div.innerHTML = `
-                    <div class="element-label">${element}:</div>
+                    <div class="element-label">${element} (${symbols[element]}):</div>
                     <input type="number" id="recovery_${element}" step="0.1" placeholder="Enter percentage" 
                            value="${recoveryPercentages[element] || ''}">
                     <div class="nominal-value">Diff: ${difference.toFixed(4)}</div>
@@ -636,7 +637,7 @@
                     
                     html += `
                         <tr>
-                            <td>${element}</td>
+                            <td>${element} (${symbols[element]})</td>
                             <td>${furnaceAnalysis[element].toFixed(3)}</td>
                             <td>${recovery ? recovery.toFixed(1) + '%' : ''}</td>
                             <td>${difference.toFixed(4)}</td>
@@ -660,7 +661,7 @@
                     // Element has calculated result
                     html += `
                         <div class="result-item">
-                            <span>${element}:</span>
+                            <span>${element} (${symbols[element]}):</span>
                             <span class="result-value">${Math.round(results[element])}</span>
                         </div>
                     `;
@@ -668,7 +669,7 @@
                     // Element was cleared for being > nominal
                     html += `
                         <div class="result-item">
-                            <span>${element}:</span>
+                            <span>${element} (${symbols[element]}):</span>
                             <span class="result-value" style="color: #28a745;">No need to add anything</span>
                         </div>
                     `;
@@ -676,7 +677,7 @@
                     // Element was left blank or has no recovery percentage
                     html += `
                         <div class="result-item">
-                            <span>${element}:</span>
+                            <span>${element} (${symbols[element]}):</span>
                             <span class="result-value" style="color: #dc3545;">No need to add anything</span>
                         </div>
                     `;
@@ -749,7 +750,6 @@
             // Reset all data
             selectedAlloyGroup = "";
             selectedAlloyCode = "";
-            nominalValues = {};
             furnaceAnalysis = {};
             totalWeight = 0;
             recoveryPercentages = {};
@@ -805,7 +805,7 @@
                 if (selectedAlloyCode && nominalValues[selectedAlloyCode]) {
                     elements.forEach(element => {
                         const nominalValue = nominalValues[selectedAlloyCode][element];
-                        summaryData.push([element, nominalValue.toFixed(3)]);
+                        summaryData.push([`${element} (${symbols[element]})`, nominalValue.toFixed(3)]);
                     });
                 }
                 
@@ -830,7 +830,7 @@
                         }
                         
                         summaryData.push([
-                            element,
+                            `${element} (${symbols[element]})`,
                             furnaceAnalysis[element] ? furnaceAnalysis[element].toFixed(3) : '',
                             recovery ? recovery.toFixed(1) + '%' : '',
                             difference.toFixed(4),
